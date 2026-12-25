@@ -1,20 +1,54 @@
-import type { Metadata } from "next";
-import { Hanken_Grotesk, Shantell_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import { site } from "@/content/site";
 import "./globals.css";
 
-const shantell = Shantell_Sans({ subsets: ["latin"], weight: ["500", "700"], variable: "--font-shantell" });
-const hanken = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "600"], variable: "--font-hanken" });
+/*
+  Both typefaces are self-hosted, so the site needs no font service and builds offline.
+  Shantell Sans is the marker hand, Hanken Grotesk the reading face. Both are under the
+  SIL Open Font License 1.1. The licence texts sit next to the files in app/fonts.
+*/
+const shantell = localFont({
+  // One variable file covers every weight from 300 to 800. The site uses 500 and 700.
+  src: "./fonts/shantell-sans-latin-wght-normal.woff2",
+  weight: "300 800",
+  style: "normal",
+  variable: "--font-shantell",
+  display: "swap",
+});
+
+const hanken = localFont({
+  src: [
+    { path: "./fonts/hanken-grotesk-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "./fonts/hanken-grotesk-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-hanken",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
-  title: `${site.name}, ${site.role}`,
-  description: `${site.name} explains her systems on a whiteboard that draws itself as you scroll.`,
+  metadataBase: new URL(site.url),
+  title: { default: `${site.name}, ${site.role}`, template: `%s | ${site.name}` },
+  description: site.description,
+  openGraph: { title: `${site.name}, ${site.role}`, description: site.description, type: "website" },
+  twitter: { card: "summary_large_image" },
 };
+
+export const viewport: Viewport = { themeColor: "#fafaf7" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${shantell.variable} ${hanken.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a
+          href="#board"
+          className="bg-sticky text-ink font-hand sr-only z-50 rounded-lg px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+        >
+          {site.ui.skip}
+        </a>
+        {/* The travelling dot is placed against this frame, so it must stay position: relative. */}
+        <div className="relative">{children}</div>
+      </body>
     </html>
   );
 }

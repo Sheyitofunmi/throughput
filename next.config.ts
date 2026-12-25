@@ -3,7 +3,7 @@ import type { NextConfig } from "next";
 const isDev = process.env.NODE_ENV === "development";
 
 /*
-  Headers for every response. The Content Security Policy for pages is set per request in proxy.ts.
+  Security headers for every response.
   Never loosen one of these to make something work. Fix the cause.
 */
 const securityHeaders = [
@@ -20,10 +20,6 @@ const securityHeaders = [
 const nextConfig: NextConfig = {
   // Do not tell the world which framework this is.
   poweredByHeader: false,
-  experimental: {
-    // Server Actions (the contact form) refuse bodies over this size. The default is 1 MB.
-    serverActions: { bodySizeLimit: "100kb" },
-  },
   turbopack: {
     rules: {
       "*.css": {
@@ -33,14 +29,7 @@ const nextConfig: NextConfig = {
     },
   },
   async headers() {
-    return [
-      { source: "/(.*)", headers: securityHeaders },
-      {
-        // API responses are data, never pages: allow nothing to load or frame them.
-        source: "/api/(.*)",
-        headers: [{ key: "Content-Security-Policy", value: "default-src 'none'; frame-ancestors 'none'" }],
-      },
-    ];
+    return [{ source: "/(.*)", headers: securityHeaders }];
   },
 };
 

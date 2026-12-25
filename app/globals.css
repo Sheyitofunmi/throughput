@@ -1,22 +1,317 @@
 @import "tailwindcss";
 
-/* One whiteboard: board white, marker ink, three marker colours, two sticky colours. */
+/*
+  One whiteboard. Every colour, size, shadow and easing the site uses is a token here.
+  Components only use these tokens (text-ink, bg-sticky, text-hero ...), never raw values.
+*/
 @theme {
+  /* The board and the markers */
   --color-board: #fafaf7;
   --color-ink: #1b1b1f;
+  --color-mute: #55585f;
   --color-blue: #1746ff;
   --color-green: #0e9f6e;
+  --color-green-ink: #0a7d57;
   --color-orange: #ff7a1a;
+  --color-rust: #b34e00;
+
+  /* Sticky notes and magnets */
   --color-sticky: #ffe45c;
   --color-sticky-pink: #ffb3c7;
+  --color-sticky-peach: #ffd0a6;
+  --color-sticky-sky: #9cc4ff;
+  --color-sticky-mint: #9be3c4;
+
+  /* The three coloured scenes: blackboard, green chalkboard, cork pinboard */
   --color-night: #15171a;
   --color-chalk: #f4f1e8;
-  --font-hand: var(--font-shantell), cursive;
-  --font-body: var(--font-hanken), sans-serif;
+  --color-chalk-dim: #c9c5ba;
+  --color-rose: #ff9db5;
+  --color-chalkboard: #14503f;
+  --color-chalk-green: #d7e6df;
+  --color-cork: #c8894f;
+
+  /* The marker tray */
+  --color-tray: #d4d6d0;
+  --color-pen: #e4e5e0;
+  --color-eraser: #3b3f46;
+  --color-felt: #d9d2c5;
+
+  --font-hand: var(--font-shantell), "Comic Sans MS", "Segoe Print", cursive;
+  --font-body: var(--font-hanken), system-ui, sans-serif;
+
+  /* Type scale. Each size is fluid between 360 and 1440 and still grows with browser zoom. */
+  --text-hero: clamp(2.75rem, 1rem + 6.1vw, 6.5rem);
+  --text-hero--line-height: 1.04;
+  --text-giant: clamp(2.5rem, 1rem + 9.3vw, 9.375rem);
+  --text-giant--line-height: 1;
+  --text-clock: clamp(6rem, 2rem + 18.6vw, 18.75rem);
+  --text-clock--line-height: 1;
+  --text-h: clamp(2.5rem, 1rem + 6.67vw, 7rem);
+  --text-h--line-height: 1.02;
+  --text-call: clamp(2.5rem, 1rem + 7.2vw, 7.5rem);
+  --text-call--line-height: 1.02;
+  --text-stat: clamp(1.875rem, 1rem + 2.8vw, 3.5rem);
+  --text-stat--line-height: 1;
+  --text-item: clamp(1.5rem, 1rem + 1.7vw, 2.5rem);
+  --text-item--line-height: 1.15;
+  --text-line: clamp(1.25rem, 0.75rem + 1.7vw, 2.25rem);
+  --text-line--line-height: 1.2;
+  --text-step: clamp(1.25rem, 1rem + 0.85vw, 1.75rem);
+  --text-step--line-height: 1.2;
+  --text-lede: clamp(1.125rem, 0.9rem + 0.8vw, 1.625rem);
+  --text-lede--line-height: 1.35;
+  --text-label: clamp(1.125rem, 1rem + 0.42vw, 1.375rem);
+  --text-label--line-height: 1.2;
+  --text-note: clamp(0.9375rem, 0.85rem + 0.42vw, 1.25rem);
+  --text-note--line-height: 1.25;
+
+  --radius-sketch: 255px 15px 225px 15px / 15px 225px 15px 255px;
+
+  --shadow-note: 2px 6px 10px rgb(27 27 31 / 0.12);
+  --shadow-card: 2px 8px 14px rgb(27 27 31 / 0.14);
+  --shadow-magnet: 2px 6px 10px rgb(27 27 31 / 0.18);
+  --shadow-lifted: 6px 16px 22px rgb(27 27 31 / 0.28);
+
+  --ease-drop: cubic-bezier(0.2, 1.5, 0.4, 1);
+
+  --animate-boil: boil 0.9s steps(1, end) infinite;
+
+  /* A hand-drawn box never sits still: three slightly different shapes, shown one after another. */
+  @keyframes boil {
+    0% {
+      border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+      transform: rotate(-1deg);
+    }
+    33% {
+      border-radius: 15px 225px 15px 255px / 255px 15px 225px 15px;
+      transform: rotate(0.7deg);
+    }
+    66% {
+      border-radius: 225px 15px 255px 15px / 15px 255px 15px 225px;
+      transform: rotate(-0.4deg);
+    }
+  }
 }
 
-body {
-  background: var(--color-board);
-  color: var(--color-ink);
-  font-family: var(--font-body);
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: var(--color-board);
+    color: var(--color-ink);
+    font-family: var(--font-body);
+    overflow-x: clip;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-blue);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+
+  /* On the three coloured scenes the blue ring disappears, so the ring turns sticky yellow or ink. */
+  [data-tone="dark"] :focus-visible {
+    outline-color: var(--color-sticky);
+  }
+
+  [data-tone="cork"] :focus-visible {
+    outline-color: var(--color-ink);
+  }
+
+  ::selection {
+    background: var(--color-sticky);
+    color: var(--color-ink);
+  }
+
+  dialog {
+    margin: auto;
+  }
+}
+
+@layer components {
+  /* A marker stroke that can be drawn on. Paths carry pathLength="1" so one rule fits every path. */
+  .stroke {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1 1.2;
+    stroke-dashoffset: 0;
+  }
+
+  /* Yellow highlighter behind the words, kept with the green wavy underline. */
+  .highlight {
+    background-image: linear-gradient(
+      transparent 52%,
+      var(--color-sticky) 52%,
+      var(--color-sticky) 92%,
+      transparent 92%
+    );
+    background-repeat: no-repeat;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+
+  /* A straight marker arrow. It takes the text colour, so text-green makes a green arrow. */
+  .arrow {
+    position: relative;
+    height: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: left center;
+  }
+
+  .arrow::after {
+    content: "";
+    position: absolute;
+    right: -3px;
+    top: -6px;
+    border-left: 12px solid currentColor;
+    border-top: 7px solid transparent;
+    border-bottom: 7px solid transparent;
+  }
+
+  .arrow-down {
+    position: relative;
+    width: 3px;
+    border-radius: 2px;
+    background: currentColor;
+    transform-origin: center top;
+  }
+
+  .arrow-down::after {
+    content: "";
+    position: absolute;
+    left: -6px;
+    bottom: -3px;
+    border-top: 12px solid currentColor;
+    border-left: 7px solid transparent;
+    border-right: 7px solid transparent;
+  }
+
+  /* A dot that runs the full width of its track, again and again. */
+  .flow {
+    position: absolute;
+    inset: 0;
+    animation: flow var(--flow-time, 3.2s) linear infinite;
+    pointer-events: none;
+  }
+
+  .flow-down {
+    position: absolute;
+    inset: 0;
+    animation: flow-down var(--flow-time, 2.6s) linear infinite;
+    pointer-events: none;
+  }
+
+  /*
+    The hero draws itself on load with plain CSS, so it never waits for JavaScript.
+    Each keyframe only describes the hidden start. The end is the element's normal style.
+  */
+  .intro-draw {
+    animation: intro-draw 0.8s ease-in-out backwards;
+  }
+
+  .intro-write {
+    display: block;
+    animation: intro-write 0.7s linear backwards;
+  }
+
+  .intro-swipe {
+    animation: intro-swipe 0.4s ease-out backwards;
+  }
+
+  .intro-grow {
+    animation: intro-grow 0.35s ease-out backwards;
+  }
+
+  .intro-drop {
+    animation: intro-drop 0.6s var(--ease-drop) backwards;
+  }
+
+  .intro-fade {
+    animation: intro-fade 0.4s ease-out backwards;
+  }
+}
+
+@keyframes flow {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes flow-down {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes intro-draw {
+  from {
+    stroke-dashoffset: 1.1;
+  }
+}
+
+@keyframes intro-write {
+  from {
+    clip-path: inset(-20% 100% -20% 0);
+  }
+  to {
+    clip-path: inset(-20% 0 -20% 0);
+  }
+}
+
+@keyframes intro-swipe {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@keyframes intro-grow {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes intro-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-70px) rotate(16deg) scale(0.7);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Reduced motion: nothing draws, boils or flows. The finished board is simply there. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .intro-draw,
+  .intro-write,
+  .intro-swipe,
+  .intro-grow,
+  .intro-drop,
+  .intro-fade,
+  .animate-boil,
+  .flow,
+  .flow-down {
+    animation: none;
+  }
 }
