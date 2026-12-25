@@ -1,0 +1,1 @@
+Elena Marsh, backend engineer. A hand-drawn whiteboard: a request goes from You to Edge to Gateway, then to Auth, Orders and Search.
