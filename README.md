@@ -167,8 +167,8 @@ Measured on the production build with Lighthouse 12, mobile settings, on a local
 | Home | 91 to 94 over three runs | 100 | 100 | 100 |
 | Project pages | 95 | 100 | 100 | 100 |
 
-On the deployed demo, PageSpeed Insights gave 100 in all four on mobile (one run, before the
-marker and hover work was added). Run it again after you deploy your own.
+On the deployed demo, PageSpeed Insights gave 100 in all four on mobile (25 Dec 2026, one run).
+Run it again after you deploy your own.
 
 ## Licence
 
