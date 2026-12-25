@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Magnets } from "@/components/magnets";
 import { Scene } from "@/components/scene";
-import { Box, Headline, Label, Sticky, fxProps, toneClass } from "@/components/sketch";
+import { Box, Headline, Label, Sticky, Zig, fxProps, toneClass } from "@/components/sketch";
 import { site } from "@/content/site";
 
 /** Toolbox: a green chalkboard with magnets you can move. */
@@ -149,8 +149,9 @@ export function Writing() {
                 data-stop={index === 0 ? "" : undefined}
                 className="group hover:text-blue flex flex-wrap items-baseline gap-x-5 gap-y-1 py-1"
               >
-                <span className="font-hand text-item font-bold underline decoration-transparent decoration-wavy decoration-2 underline-offset-8 group-hover:decoration-green">
+                <span className="font-hand text-item relative font-bold">
                   {item.title}
+                  <Zig className="text-green -bottom-1" />
                 </span>
                 <span className="text-mute">{item.meta}</span>
               </Link>

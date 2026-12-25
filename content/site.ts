@@ -159,11 +159,21 @@ export const site = {
     backHome: "back to the board",
     nextProject: "next project",
     readStory: "read the full story",
+    tray: {
+      hint: "pick a marker, then hold and drag on the board.",
+      eraser: "Eraser: wipe the board",
+      ink: "Black marker",
+      blue: "Blue marker",
+      green: "Green marker",
+      orange: "Orange marker",
+    },
     notFoundTitle: "Wiped off the board.",
     notFoundBody: "That page is not here any more, or it never was.",
   },
 
   hero: {
+    /** The handwritten line above the headline. The middle part gets the green zigzag. */
+    intro: { before: "Hi, I'm Elena. I build", marked: "the backend", after: ", the part you never see." },
     lineOne: "Let me draw you",
     lineTwo: "how it works.",
     stickies: [

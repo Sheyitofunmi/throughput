@@ -1,7 +1,10 @@
 # Throughput
 
 A portfolio for a backend engineer, drawn on a whiteboard. The board draws itself as you scroll,
-and one blue dot (your request) travels through every scene.
+one blue dot (your request) travels through every scene, and your cursor is a marker you can
+draw with.
+
+Live demo: https://throughput-phi.vercel.app
 
 Free for personal use while the footer credit stays. See [the licence](#licence).
 
@@ -11,16 +14,20 @@ Free for personal use while the footer credit stays. See [the licence](#licence)
 | --- | --- |
 | ![Project scene: 41,000,000 rows](docs/preview-orders.jpg) | ![The bad night, drawn in chalk](docs/preview-night.jpg) |
 | ![Toolbox magnets on a green chalkboard](docs/preview-toolbox.jpg) | ![Kind words pinned to a cork board](docs/preview-kind-words.jpg) |
-| ![A project page](docs/preview-project.jpg) | <img src="docs/preview-mobile-hero.jpg" alt="The hero on a phone" width="260"> <img src="docs/preview-mobile-night.jpg" alt="The bad night on a phone" width="260"> |
+| ![A project page](docs/preview-project.jpg) | <img src="docs/preview-mobile-hero.jpg" alt="The hero on a phone" width="170"> <img src="docs/preview-mobile-menu.jpg" alt="The full-screen menu on a phone" width="170"> <img src="docs/preview-mobile-night.jpg" alt="The bad night on a phone" width="170"> |
 
 ## What you get
 
 - Ten scenes on one page: hero, three projects, the bad night, toolbox, how I work, kind words,
   writing and contact.
 - A page for each project: the story, the diagram and the numbers.
+- With a mouse, your cursor is a marker. It leaves ink that fades. Hold and drag on an empty
+  part of the board to really draw, pick another colour from the tray, wipe it with the eraser.
+- Hand-drawn hover and focus: zigzags under links, a marker loop around keyboard focus, sticky
+  notes that peel a corner, boxes that fill with hatching, a highlighter swipe on buttons.
 - A traffic slider in the hero. The contact scene remembers the highest number you reached.
 - Toolbox magnets you can drag. They stay where you leave them.
-- Search with Ctrl K or Cmd K. On a phone the same dialog is the menu.
+- Search with Ctrl K or Cmd K. On a phone the same dialog opens as a full-screen menu.
 - Composed layouts at 360, 768, 1024 and 1440.
 - Works with a keyboard and a screen reader and with reduced motion. With JavaScript off the
   whole board is still there to read.
@@ -83,13 +90,17 @@ components/
   sketch.tsx           the hand-drawn pieces: sticky, box, circle, tick, headline
   scene.tsx            the wrapper every scene uses
   board-motion.tsx     scroll drawing and the travelling dot
+  marker-ink.tsx       the marker cursor's ink layer
+  marker-tray.tsx      the markers and eraser in the footer
+  focus-loop.tsx       the marker loop around keyboard focus
   scenes/              hero, work (three projects), night, more, contact
   diagrams/            orders, token bucket, search race
   traffic.tsx          the slider and the remembered peak
   magnets.tsx          the draggable toolbox
   command-menu.tsx     Ctrl/Cmd K search and the phone menu
 content/site.ts        all the words and numbers
-lib/                   search list, traffic maths
+lib/                   search list, traffic maths, which marker is in your hand
+public/cursors/        the marker cursor, one file per colour
 ```
 
 ## How the signature works
@@ -125,6 +136,19 @@ the dot will pass through it.
 The motion code loads after the page is usable and sets the scenes up one at a time in idle
 moments.
 
+### The marker, hover and focus
+
+- **Marker.** [`marker-ink.tsx`](components/marker-ink.tsx) is one canvas the size of the window
+  that never takes a click. It only runs with a mouse or pen. The cursor images are in
+  `public/cursors` and are set in `globals.css`, with the normal cursor as the fallback. Text keeps
+  its own cursor, so it can still be selected and copied.
+- **Zigzag.** Put `<Zig />` inside a link that has `relative`. `draw="hover"` scribbles in on hover
+  and focus, `draw="always"` is always there, `draw="load"` draws once for words that are not links.
+- **Focus loop.** [`focus-loop.tsx`](components/focus-loop.tsx) draws one loop around whatever has
+  keyboard focus. The plain focus ring is still in `globals.css` for dialogs and for when
+  JavaScript is off.
+- **Sticky notes, boxes, buttons.** The classes `sticky-note`, `hatch` and `swipe` in `globals.css`.
+
 ### Reduced motion and no JavaScript
 
 With `prefers-reduced-motion: reduce`, nothing draws, boils or flows, and the dot is hidden. The
@@ -140,10 +164,11 @@ Measured on the production build with Lighthouse 12, mobile settings, on a local
 
 | Page | Performance | Accessibility | Best practices | SEO |
 | --- | --- | --- | --- | --- |
-| Home | 92 to 94 over five runs | 100 | 100 | 100 |
-| Project pages | 96 to 99 | 100 | 100 | 100 |
+| Home | 91 to 94 over three runs | 100 | 100 | 100 |
+| Project pages | 95 | 100 | 100 | 100 |
 
-Scores on a deployed site will differ a little. Run it again after you deploy.
+On the deployed demo, PageSpeed Insights gave 100 in all four on mobile (one run, before the
+marker and hover work was added). Run it again after you deploy your own.
 
 ## Licence
 

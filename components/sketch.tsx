@@ -39,7 +39,7 @@ type StickyProps = Fx & { tone: StickyTone; className?: string; children: ReactN
 export function Sticky({ tone, className = "", children, ...fx }: StickyProps) {
   return (
     <p
-      className={`font-hand text-note text-ink shadow-note p-3 font-medium md:p-4 ${stickyTones[tone]} ${className}`}
+      className={`sticky-note font-hand text-note text-ink shadow-note p-3 font-medium md:p-4 ${stickyTones[tone]} ${className}`}
       {...fxProps(fx)}
     >
       {children}
@@ -53,7 +53,7 @@ type BoxProps = { className?: string; children: ReactNode; stop?: boolean };
 export function Box({ className = "", children, stop }: BoxProps) {
   return (
     <div
-      className={`rounded-sketch animate-boil font-hand relative flex flex-col items-center justify-center border-[3px] border-current text-center leading-[1.05] font-bold ${className}`}
+      className={`hatch rounded-sketch animate-boil font-hand relative flex flex-col items-center justify-center border-[3px] border-current text-center leading-[1.05] font-bold ${className}`}
     >
       {/* The travelling dot rests on the top edge, so it never covers the words. */}
       {stop ? <span data-stop="" aria-hidden="true" className="absolute -top-0.5 left-[14%] size-px" /> : null}
@@ -85,6 +85,34 @@ export function Circled({ className = "", ring = "text-blue", intro = "", childr
         />
       </svg>
     </span>
+  );
+}
+
+const zigzag = "M2 6 L12 2 L22 6 L32 2 L42 6 L52 2 L62 6 L72 2 L82 6 L92 2 L102 6 L112 2 L118 5";
+
+type ZigProps = { className?: string; draw?: "hover" | "always" | "load"; delay?: string };
+
+/*
+  A zigzag marker line under a link. Put it inside the link and give the link "relative".
+  draw="hover": scribbles in on hover and keyboard focus. "always": always there, scribbles
+  again on hover. "load": draws once when the page loads, for words that are not links.
+*/
+export function Zig({ className = "text-blue", draw = "hover", delay = "" }: ZigProps) {
+  return (
+    <svg
+      viewBox="0 0 120 8"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+      className={`zig ${draw === "hover" ? "zig-hover" : draw === "always" ? "zig-always" : ""} ${className}`}
+    >
+      <path
+        className={`stroke ${draw === "load" ? `intro-draw ${delay}` : ""}`}
+        pathLength={1}
+        stroke="currentColor"
+        strokeWidth={3}
+        d={zigzag}
+      />
+    </svg>
   );
 }
 

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { site, type Project } from "@/content/site";
-import { fxProps, type Fx } from "@/components/sketch";
+import { Zig, fxProps, type Fx } from "@/components/sketch";
 
 const grounds = {
   board: "bg-board text-ink",
@@ -51,10 +51,13 @@ export function StoryLink({ project, className = "", ...fx }: Fx & { project: Pr
     <Link
       href={`/work/${project.slug}`}
       aria-label={`${site.ui.readStory}: ${project.label}`}
-      className={`font-hand text-label text-blue inline-flex min-h-11 items-center gap-4 font-bold underline decoration-2 underline-offset-4 hover:decoration-wavy ${className}`}
+      className={`font-hand text-label text-blue inline-flex min-h-11 items-center gap-4 font-bold ${className}`}
       {...fxProps(fx)}
     >
-      {site.ui.readStory}
+      <span className="relative py-1">
+        {site.ui.readStory}
+        <Zig draw="always" className="text-blue -bottom-0.5" />
+      </span>
       <span aria-hidden="true" className="arrow w-8" />
     </Link>
   );

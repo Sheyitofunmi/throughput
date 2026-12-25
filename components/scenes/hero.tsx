@@ -1,4 +1,4 @@
-import { Box, FlowDot, Sticky } from "@/components/sketch";
+import { Box, FlowDot, Sticky, Zig } from "@/components/sketch";
 import { Traffic } from "@/components/traffic";
 import { site } from "@/content/site";
 import { trafficLevel } from "@/lib/traffic";
@@ -82,10 +82,18 @@ export function Hero() {
     >
 
       <div className="relative mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-5 pb-8 md:px-10 xl:px-14">
-        <h1 className="font-hand text-hero mt-6 origin-top-left -rotate-2 font-bold tracking-[-0.01em] lg:mt-7">
-          <span className="intro-write">{hero.lineOne}</span>
-          <span className="intro-write [animation-delay:0.4s]">
-            <span className="highlight intro-swipe decoration-green underline decoration-wavy decoration-[3px] underline-offset-8 [animation-delay:0.9s] md:decoration-[5px] md:underline-offset-[14px]">
+        <p className="font-hand text-intro intro-write mt-8 origin-top-left -rotate-2 font-medium md:mt-12 lg:mt-14">
+          {hero.intro.before}{" "}
+          <b className="text-blue relative inline-block font-bold">
+            {hero.intro.marked}
+            <Zig draw="load" className="text-green -bottom-0.5" delay="[animation-delay:0.7s]" />
+          </b>
+          {hero.intro.after}
+        </p>
+        <h1 className="font-hand text-hero mt-5 origin-top-left -rotate-2 font-bold tracking-[-0.01em] md:mt-6">
+          <span className="intro-write [animation-delay:0.3s]">{hero.lineOne}</span>
+          <span className="intro-write [animation-delay:0.6s]">
+            <span className="highlight intro-swipe decoration-green underline decoration-wavy decoration-[3px] underline-offset-8 [animation-delay:1.1s] md:decoration-[5px] md:underline-offset-[14px]">
               {hero.lineTwo}
             </span>
           </span>
@@ -93,12 +101,12 @@ export function Hero() {
 
         {/* Wide drawing: 1024 and up */}
         <div className="relative mt-2 hidden lg:block">
-          <div data-peel="" className="absolute -top-[9.5rem] right-0 z-10 xl:-top-[13.5rem]">
+          <div data-peel="" className="absolute -top-[7.5rem] right-0 z-10 xl:-top-[11.5rem]">
             <Sticky tone={fast.tone} className="intro-drop w-[12rem] rotate-3 [animation-delay:1.45s]">
               {fast.text}
             </Sticky>
           </div>
-          <div data-peel="" className="absolute top-[calc(100%+5.5rem)] right-2 z-10 xl:-top-[10.5rem] xl:right-[14.5rem]">
+          <div data-peel="" className="absolute top-[calc(100%+5.5rem)] right-2 z-10 xl:-top-[8.25rem] xl:right-[14.5rem]">
             <Sticky tone={onCall.tone} className="intro-drop w-[12rem] -rotate-4 [animation-delay:1.55s]">
               {onCall.text}
             </Sticky>

@@ -7,7 +7,7 @@ import { OrdersDiagram } from "@/components/diagrams/orders";
 import { RaceDiagram } from "@/components/diagrams/race";
 import { Footer } from "@/components/footer";
 import { Header } from "@/components/header";
-import { Headline, Label, Sticky, fxProps, toneClass } from "@/components/sketch";
+import { Headline, Label, Sticky, Zig, fxProps, toneClass } from "@/components/sketch";
 import { getProject, projectLabel, site, type ProjectSlug } from "@/content/site";
 
 type PageProps = { params: Promise<{ slug: string }> };
@@ -53,7 +53,10 @@ export default async function ProjectPage({ params }: PageProps) {
               className="font-hand text-mute hover:text-blue text-label intro-fade inline-flex min-h-11 items-center gap-4 font-bold"
             >
               <span aria-hidden="true" className="arrow w-8 origin-center rotate-180" />
-              {site.ui.backHome}
+              <span className="relative py-1">
+                {site.ui.backHome}
+                <Zig className="text-blue -bottom-0.5" />
+              </span>
             </Link>
             <Label className="text-blue intro-fade mt-8">{projectLabel(project)}</Label>
             <Headline as="h1" intro size={project.slug === "orders" ? "text-giant" : "text-h"} className="mt-3">

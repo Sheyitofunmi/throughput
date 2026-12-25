@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
+import { FocusLoop } from "@/components/focus-loop";
+import { MarkerInk } from "@/components/marker-ink";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -46,8 +48,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         >
           {site.ui.skip}
         </a>
-        {/* The travelling dot is placed against this frame, so it must stay position: relative. */}
-        <div className="relative">{children}</div>
+        {/* The travelling dot and the focus loop are placed against this frame, so it must stay position: relative. */}
+        <div className="relative">
+          {children}
+          <FocusLoop />
+        </div>
+        <MarkerInk />
       </body>
     </html>
   );

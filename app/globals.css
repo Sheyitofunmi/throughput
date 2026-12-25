@@ -41,8 +41,12 @@
   --font-body: var(--font-hanken), system-ui, sans-serif;
 
   /* Type scale. Each size is fluid between 360 and 1440 and still grows with browser zoom. */
-  --text-hero: clamp(2.75rem, 1rem + 6.1vw, 6.5rem);
-  --text-hero--line-height: 1.04;
+  --text-hero: clamp(2.5rem, 1rem + 4.9vw, 5.375rem);
+  --text-hero--line-height: 1.06;
+  --text-intro: clamp(1.1875rem, 1rem + 0.95vw, 1.875rem);
+  --text-intro--line-height: 1.25;
+  --text-menu: clamp(1.875rem, 1.3rem + 3.2vw, 2.5rem);
+  --text-menu--line-height: 1.15;
   --text-giant: clamp(2.5rem, 1rem + 9.3vw, 9.375rem);
   --text-giant--line-height: 1;
   --text-clock: clamp(6rem, 2rem + 18.6vw, 18.75rem);
@@ -121,6 +125,54 @@
     outline-color: var(--color-ink);
   }
 
+  /*
+    Once the hand-drawn focus loop is running (components/focus-loop.tsx) it replaces the plain
+    ring. The ring stays in dialogs, with JavaScript off, and in forced-colours mode.
+  */
+  [data-focus-loop] :focus-visible:not(dialog *) {
+    outline-color: transparent;
+  }
+
+  /*
+    With a mouse, your cursor is a marker. Text keeps its normal cursor so it can still be
+    selected, links and buttons keep the pointing hand, and the dark scenes hand you chalk.
+  */
+  @media (pointer: fine) {
+    main,
+    footer {
+      cursor: url("/cursors/marker-blue.svg") 8 24, auto;
+    }
+
+    [data-ink="ink"] :is(main, footer) {
+      cursor: url("/cursors/marker-ink.svg") 8 24, auto;
+    }
+
+    [data-ink="green"] :is(main, footer) {
+      cursor: url("/cursors/marker-green.svg") 8 24, auto;
+    }
+
+    [data-ink="orange"] :is(main, footer) {
+      cursor: url("/cursors/marker-orange.svg") 8 24, auto;
+    }
+
+    html main [data-tone="dark"] {
+      cursor: url("/cursors/marker-chalk.svg") 8 24, auto;
+    }
+
+    html main :is(p, h1, h2, h3, li, blockquote, figcaption, dt, dd, output) {
+      cursor: auto;
+    }
+
+    html :is(main, footer) :is(a, button, label, input) {
+      cursor: pointer;
+    }
+  }
+
+  /* While you are drawing, nothing gets selected by accident. */
+  [data-drawing] {
+    user-select: none;
+  }
+
   ::selection {
     background: var(--color-sticky);
     color: var(--color-ink);
@@ -189,6 +241,129 @@
     border-top: 12px solid currentColor;
     border-left: 7px solid transparent;
     border-right: 7px solid transparent;
+  }
+
+  /*
+    A zigzag marker line under a link. It sits inside the link (see Zig in sketch.tsx).
+    zig-hover: scribbles itself in when the link is hovered or focused.
+    zig-always: is always there, and scribbles itself again on hover.
+  */
+  .zig {
+    position: absolute;
+    left: 0;
+    bottom: 0.1em;
+    width: 100%;
+    height: 0.5rem;
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  .zig-hover path {
+    stroke-dashoffset: 1.1;
+    transition: stroke-dashoffset 0.35s ease-out;
+  }
+
+  :is(a, button):is(:hover, :focus-visible) .zig-hover path {
+    stroke-dashoffset: 0;
+  }
+
+  :is(a, button):hover .zig-always path {
+    animation: intro-draw 0.4s ease-out;
+  }
+
+  /* A sticky note lifts and peels a corner when you point at it. Only on the white board. */
+  .sticky-note {
+    position: relative;
+    transition:
+      translate 0.25s var(--ease-drop),
+      box-shadow 0.25s ease-out;
+  }
+
+  .sticky-note::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 0;
+    height: 0;
+    background: linear-gradient(315deg, var(--color-board) 50%, rgb(27 27 31 / 0.2) 50%);
+    transition:
+      width 0.2s ease-out,
+      height 0.2s ease-out;
+  }
+
+  /* A box fills with quick hatching when you point at it. */
+  .hatch {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      transparent 0,
+      transparent 6px,
+      color-mix(in srgb, var(--color-blue) 30%, transparent) 6px,
+      color-mix(in srgb, var(--color-blue) 30%, transparent) 8px
+    );
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 0.35s ease-out;
+  }
+
+  /* A highlighter swipe behind a button's words. */
+  .swipe {
+    background-image: linear-gradient(
+      transparent 16%,
+      var(--color-sticky) 16%,
+      var(--color-sticky) 86%,
+      transparent 86%
+    );
+    background-repeat: no-repeat;
+    background-size: 0% 100%;
+    transition: background-size 0.25s ease-out;
+  }
+
+  .swipe:focus-visible {
+    background-size: 100% 100%;
+  }
+
+  @media (hover: hover) {
+    .sticky-note:hover {
+      translate: 0 -0.5rem;
+      box-shadow: var(--shadow-lifted);
+    }
+
+    .sticky-note:hover::after {
+      width: 1.75rem;
+      height: 1.75rem;
+    }
+
+    .hatch:hover,
+    .swipe:hover {
+      background-size: 100% 100%;
+    }
+  }
+
+  /* The marker loop that draws around whatever has keyboard focus. */
+  .focus-loop {
+    position: absolute;
+    z-index: 40;
+    overflow: visible;
+    pointer-events: none;
+    visibility: hidden;
+    color: var(--color-blue);
+  }
+
+  .focus-loop[data-on] {
+    visibility: visible;
+  }
+
+  .focus-loop[data-on] path {
+    animation: intro-draw 0.28s ease-out;
+  }
+
+  .focus-loop[data-tone="dark"] {
+    color: var(--color-sticky);
+  }
+
+  .focus-loop[data-tone="cork"] {
+    color: var(--color-ink);
   }
 
   /* A dot that runs the full width of its track, again and again. */
@@ -311,7 +486,17 @@
   .intro-fade,
   .animate-boil,
   .flow,
-  .flow-down {
+  .flow-down,
+  .focus-loop[data-on] path,
+  :is(a, button):hover .zig-always path {
     animation: none;
+  }
+
+  .zig-hover path,
+  .sticky-note,
+  .sticky-note::after,
+  .hatch,
+  .swipe {
+    transition: none;
   }
 }

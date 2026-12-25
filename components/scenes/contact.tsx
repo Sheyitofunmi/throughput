@@ -1,5 +1,5 @@
 import { Scene } from "@/components/scene";
-import { Circled, Sticky, fxProps } from "@/components/sketch";
+import { Circled, Sticky, Zig, fxProps } from "@/components/sketch";
 import { PeakNote } from "@/components/traffic";
 import { site } from "@/content/site";
 
@@ -35,8 +35,9 @@ export function Contact() {
         <ul className="flex flex-wrap gap-x-10 gap-y-2 text-lg font-semibold md:text-xl" {...fxProps({ fx: "fade", at: 0.5 })}>
           {site.links.map((link) => (
             <li key={link.label}>
-              <a href={link.href} className="hover:text-blue inline-block py-3 underline decoration-2 underline-offset-4">
+              <a href={link.href} className="hover:text-blue relative inline-block py-3">
                 {link.label}
+                <Zig draw="always" className="bottom-1.5 text-current" />
               </a>
             </li>
           ))}

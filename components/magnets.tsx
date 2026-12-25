@@ -124,6 +124,7 @@ export function Magnets({ magnets, labels }: { magnets: readonly Magnet[]; label
       </p>
       <div
         ref={board}
+        data-no-ink=""
         onClick={(event) => {
           if (!held || (event.target as HTMLElement).closest("[data-magnet]")) return;
           const magnet = event.currentTarget.querySelector<HTMLElement>(`[data-magnet="${held}"]`);

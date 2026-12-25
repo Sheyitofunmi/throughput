@@ -51,7 +51,7 @@ export function BucketDiagram({ start = 0.3, span = 0.45 }: Timing) {
         </div>
       </div>
       </div>
-      <p className="font-hand text-step text-rust mt-5 -rotate-3 text-right font-bold md:mt-7 md:pr-[2%]" {...fxProps({ fx: "fade", at: at(0.9) })}>
+      <p className="font-hand text-step text-rust mt-6 -rotate-3 text-right font-bold md:mt-12" {...fxProps({ fx: "fade", at: at(0.9) })}>
         {gateway.rejectLabel}
       </p>
     </div>
