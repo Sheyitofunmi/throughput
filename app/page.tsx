@@ -1,12 +1,31 @@
-import { site } from "@/content/site";
+import { BoardMotion } from "@/components/board-motion";
+import { Footer } from "@/components/footer";
+import { Header } from "@/components/header";
+import { Contact } from "@/components/scenes/contact";
+import { Hero } from "@/components/scenes/hero";
+import { KindWords, Process, Toolbox, Writing } from "@/components/scenes/more";
+import { Night } from "@/components/scenes/night";
+import { Gateway, Orders, Search } from "@/components/scenes/work";
 
+/* The board, top to bottom. Reorder or remove a scene here. The words live in content/site.ts. */
 export default function Home() {
   return (
-    <main className="mx-auto max-w-[1440px] px-6 py-24">
-      <h1 className="font-hand text-6xl font-bold md:text-8xl">
-        {site.hero.lineOne} <span className="underline decoration-green decoration-wavy">{site.hero.lineTwo}</span>
-      </h1>
-      <p className="mt-6 text-lg">Scaffold only. The scenes are built next.</p>
-    </main>
+    <>
+      <Header />
+      <main id="board">
+        <Hero />
+        <Orders />
+        <Night />
+        <Gateway />
+        <Search />
+        <Toolbox />
+        <Process />
+        <KindWords />
+        <Writing />
+        <Contact />
+      </main>
+      <Footer />
+      <BoardMotion />
+    </>
   );
 }
