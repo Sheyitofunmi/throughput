@@ -1,8 +1,7 @@
 # Throughput
 
 A portfolio for a backend engineer, drawn on a whiteboard. The board draws itself as you scroll,
-one blue dot (your request) travels through every scene, and your cursor is a marker you can
-draw with.
+and one blue dot (your request) travels through every scene.
 
 Live demo: https://throughput-phi.vercel.app
 
@@ -21,8 +20,7 @@ Free for personal use while the footer credit stays. See [the licence](#licence)
 - Ten scenes on one page: hero, three projects, the bad night, toolbox, how I work, kind words,
   writing and contact.
 - A page for each project: the story, the diagram and the numbers.
-- With a mouse, your cursor is a marker. It leaves ink that fades. Hold and drag on an empty
-  part of the board to really draw, pick another colour from the tray, wipe it with the eraser.
+- With a mouse, your cursor is a small blue dot. Nothing follows it. Simple on purpose.
 - Hand-drawn hover and focus: zigzags under links, a marker loop around keyboard focus, sticky
   notes that peel a corner, boxes that fill with hatching, a highlighter swipe on buttons.
 - A traffic slider in the hero. The contact scene remembers the highest number you reached.
@@ -90,8 +88,6 @@ components/
   sketch.tsx           the hand-drawn pieces: sticky, box, circle, tick, headline
   scene.tsx            the wrapper every scene uses
   board-motion.tsx     scroll drawing and the travelling dot
-  marker-ink.tsx       the marker cursor's ink layer
-  marker-tray.tsx      the markers and eraser in the footer
   focus-loop.tsx       the marker loop around keyboard focus
   scenes/              hero, work (three projects), night, more, contact
   diagrams/            orders, token bucket, search race
@@ -99,8 +95,8 @@ components/
   magnets.tsx          the draggable toolbox
   command-menu.tsx     Ctrl/Cmd K search and the phone menu
 content/site.ts        all the words and numbers
-lib/                   search list, traffic maths, which marker is in your hand
-public/cursors/        the marker cursor, one file per colour
+lib/                   search list, traffic maths
+public/cursors/        the dot cursor (blue, and yellow for the dark scenes)
 ```
 
 ## How the signature works
@@ -136,12 +132,11 @@ the dot will pass through it.
 The motion code loads after the page is usable and sets the scenes up one at a time in idle
 moments.
 
-### The marker, hover and focus
+### The cursor, hover and focus
 
-- **Marker.** [`marker-ink.tsx`](components/marker-ink.tsx) is one canvas the size of the window
-  that never takes a click. It only runs with a mouse or pen. The cursor images are in
-  `public/cursors` and are set in `globals.css`, with the normal cursor as the fallback. Text keeps
-  its own cursor, so it can still be selected and copied.
+- **Cursor.** Two small SVG files in `public/cursors`, set in `globals.css` with the normal cursor
+  as the fallback. No script. Text keeps its own cursor, so it can still be selected and copied.
+  Delete that one CSS block to go back to the standard cursor.
 - **Zigzag.** Put `<Zig />` inside a link that has `relative`. `draw="hover"` scribbles in on hover
   and focus, `draw="always"` is always there, `draw="load"` draws once for words that are not links.
 - **Focus loop.** [`focus-loop.tsx`](components/focus-loop.tsx) draws one loop around whatever has

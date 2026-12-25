@@ -134,29 +134,18 @@
   }
 
   /*
-    With a mouse, your cursor is a marker. Text keeps its normal cursor so it can still be
-    selected, links and buttons keep the pointing hand, and the dark scenes hand you chalk.
+    With a mouse, your cursor is the blue dot: you are the request in the drawing.
+    Nothing follows it and nothing is drawn. Text keeps its normal cursor so it can still be
+    selected, links and buttons keep the pointing hand, and on the dark scenes the dot is yellow.
   */
   @media (pointer: fine) {
     main,
     footer {
-      cursor: url("/cursors/marker-blue.svg") 8 24, auto;
-    }
-
-    [data-ink="ink"] :is(main, footer) {
-      cursor: url("/cursors/marker-ink.svg") 8 24, auto;
-    }
-
-    [data-ink="green"] :is(main, footer) {
-      cursor: url("/cursors/marker-green.svg") 8 24, auto;
-    }
-
-    [data-ink="orange"] :is(main, footer) {
-      cursor: url("/cursors/marker-orange.svg") 8 24, auto;
+      cursor: url("/cursors/dot.svg") 10 10, auto;
     }
 
     html main [data-tone="dark"] {
-      cursor: url("/cursors/marker-chalk.svg") 8 24, auto;
+      cursor: url("/cursors/dot-light.svg") 10 10, auto;
     }
 
     html main :is(p, h1, h2, h3, li, blockquote, figcaption, dt, dd, output) {
@@ -166,11 +155,6 @@
     html :is(main, footer) :is(a, button, label, input) {
       cursor: pointer;
     }
-  }
-
-  /* While you are drawing, nothing gets selected by accident. */
-  [data-drawing] {
-    user-select: none;
   }
 
   ::selection {
@@ -343,6 +327,11 @@
   /* The marker loop that draws around whatever has keyboard focus. */
   .focus-loop {
     position: absolute;
+    /* No size until something has focus, so it never adds empty space under the footer. */
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
     z-index: 40;
     overflow: visible;
     pointer-events: none;

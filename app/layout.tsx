@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { FocusLoop } from "@/components/focus-loop";
-import { MarkerInk } from "@/components/marker-ink";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -53,7 +52,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           {children}
           <FocusLoop />
         </div>
-        <MarkerInk />
       </body>
     </html>
   );
