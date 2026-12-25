@@ -37,8 +37,8 @@ pnpm dev
 
 Open http://localhost:3000. That is all. There are no environment variables to set.
 
-`NEXT_PUBLIC_SITE_URL` is optional. Set it to your real address before you deploy, so the share
-image and links point at the right place. Copy `.env.example` to `.env.local` to do that.
+`NEXT_PUBLIC_SITE_URL` is optional. On Vercel the site finds its own address. Set the variable
+only when you add your own domain, so the share image and links point at it.
 
 Other commands:
 

@@ -113,14 +113,24 @@ const projects = {
   },
 } as const satisfies Record<ProjectSlug, Project>;
 
+/*
+  Set NEXT_PUBLIC_SITE_URL if you have your own domain (see .env.example).
+  On Vercel it is not needed: the project's production address is picked up by itself.
+*/
+function siteUrl(): string {
+  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL;
+  if (process.env.VERCEL_PROJECT_PRODUCTION_URL) return `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`;
+  return "http://localhost:3000";
+}
+
 export const site = {
   name: "Elena Marsh",
   role: "backend engineer",
   logo: "em.",
   email: "elena@example.com",
   description: "Elena Marsh explains her systems on a whiteboard that draws itself as you scroll.",
-  /** Optional. Only used for the share image and canonical links. See .env.example. */
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  /** Where the site lives. Only used for the share image, sitemap and canonical links. */
+  url: siteUrl(),
 
   nav: [
     { label: "Work", href: "/#work" },
