@@ -12,9 +12,9 @@ export function Night() {
         {night.label}
       </Label>
 
-      <div className="mt-2 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_30rem] lg:gap-12">
+      <div className="mt-2 grid items-start gap-6 lg:grid-cols-[auto_minmax(0,30rem)] lg:justify-between lg:gap-12">
         <h2 id="night-title" className="font-hand text-clock font-bold tracking-[-0.02em]">
-          <span className="block" {...fxProps({ fx: "write", at: 0.22, dur: 0.2 })}>
+          <span className="block whitespace-nowrap" {...fxProps({ fx: "write", at: 0.22, dur: 0.2 })}>
             {night.time}
           </span>
         </h2>

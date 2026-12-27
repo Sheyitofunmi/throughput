@@ -57,7 +57,7 @@ pnpm start   # serve the production build
 
 **Words and numbers.** Everything you read on the site is in [`content/site.ts`](content/site.ts):
 name, projects, stories, sticky notes, magnets, quotes, links. Components hold no copy. The
-quotes in "kind words" are placeholders on purpose. Put real ones in, with permission.
+quotes in "kind words" are invented. Put your own in, with permission.
 
 **Colours, type sizes, shadows.** All of them are tokens at the top of
 [`app/globals.css`](app/globals.css). Change `--color-blue` and every blue marker stroke changes.

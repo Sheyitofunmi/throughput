@@ -276,21 +276,21 @@ export const site = {
   kindWords: {
     label: "kind words",
     headline: "Left on the board by others.",
-    /* Placeholders on purpose. Put real names here, with permission, before you publish. */
+    /* Invented, like Elena. Put your own quotes here, with permission, before you publish. */
     quotes: [
       {
         text: "Elena is who you want on call at three in the morning.",
-        by: "[NAME], CTO, [COMPANY]",
+        by: "a CTO",
         tone: "yellow",
       },
       {
         text: "She moved our whole orders table and we found out from the changelog.",
-        by: "[NAME], Head of Product, [COMPANY]",
+        by: "a head of product",
         tone: "pink",
       },
       {
         text: "Her postmortems are the only ones people read to the end.",
-        by: "[NAME], Staff Engineer, [COMPANY]",
+        by: "a staff engineer",
         tone: "peach",
       },
     ],
